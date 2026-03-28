@@ -1,0 +1,22 @@
+{
+  "name": "@feedback-loop/analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint src --ext .ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.772.0",
+    "@aws-sdk/client-dynamodb": "^3.772.0",
+    "@aws-sdk/client-sns": "^3.772.0",
+    "@aws-sdk/lib-dynamodb": "^3.772.0",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.147",
+    "typescript": "^5.8.2"
+  }
+}

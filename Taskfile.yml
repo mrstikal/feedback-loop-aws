@@ -1,0 +1,26 @@
+version: "3"
+
+tasks:
+  install:
+    cmds:
+      - npm install
+
+  build:
+    cmds:
+      - npm run build
+
+  lint:
+    cmds:
+      - npm run lint
+
+  test:
+    cmds:
+      - npm run test
+
+  deploy:
+    cmds:
+      - npm --workspace infra run deploy
+
+  destroy:
+    cmds:
+      - npm --workspace infra run destroy

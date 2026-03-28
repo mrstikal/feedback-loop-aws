@@ -1,0 +1,38 @@
+{
+  "name": "feedback-loop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-powered intelligent feedback loop demo",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "workspaces": [
+    "infra",
+    "services/ingestion",
+    "services/analyzer",
+    "services/notifier",
+    "dashboard"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "dev:dashboard": "npm --workspace dashboard run dev",
+    "simulate:feedback": "node scripts/feedback-simulator.mjs",
+    "demo": "concurrently -k -n dashboard,simulator \"npm run dev:dashboard\" \"npm run simulate:feedback\"",
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "@types/node": "^22.14.1",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.4",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^10.1.1",
+    "husky": "^9.1.7",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}

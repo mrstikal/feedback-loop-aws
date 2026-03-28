@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f4f7f8;
+  --color-surface: #ffffff;
+  --color-text: #10242f;
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-danger: #b42318;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  color: var(--color-text);
+  background: radial-gradient(circle at 10% 20%, #ecfdf5 0%, #f4f7f8 45%, #e2e8f0 100%);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.card {
+  background: color-mix(in oklab, var(--color-surface) 92%, #d1fae5 8%);
+  border: 1px solid #d9ece8;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 118, 110, 0.08);
+}
