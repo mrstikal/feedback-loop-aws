@@ -19,6 +19,7 @@ export interface FeedbackRecord {
 export interface AnalysisRecord {
   feedbackId: string;
   analyzedAt: string;
+  source: string;
   sentimentScore: number;
   sentimentBucket: 'LOW' | 'MEDIUM' | 'HIGH';
   category: string;
@@ -99,6 +100,7 @@ export const storeFeedbackAndAnalysis = async (
               EntityType: 'ANALYSIS',
               CreatedAt: analysis.analyzedAt,
               feedbackId: analysis.feedbackId,
+              source: analysis.source,
               sentimentScore: analysis.sentimentScore,
               sentimentBucket: analysis.sentimentBucket,
               category: analysis.category,

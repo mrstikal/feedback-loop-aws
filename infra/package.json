@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint \"bin/**/*.ts\" \"lib/**/*.ts\"",
     "test": "echo \"No infra unit tests yet\"",
     "bundle:lambdas": "node ../scripts/build-lambda-bundles.mjs",
@@ -14,7 +15,8 @@
   },
   "dependencies": {
     "aws-cdk-lib": "^2.187.0",
-    "constructs": "^10.4.2"
+    "constructs": "^10.4.2",
+    "dotenv": "^16.4.5"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.147",

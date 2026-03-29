@@ -1,37 +1,28 @@
 import { NextResponse } from 'next/server';
-import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import { getFeedbackData, parseCursor } from './data';
 
-const client = DynamoDBDocumentClient.from(new DynamoDBClient({}));
-
-export async function GET() {
+export async function GET(request: Request) {
   const tableName = process.env.FEEDBACK_TABLE_NAME;
+  const url = new URL(request.url);
+  const rawLimit = Number.parseInt(url.searchParams.get('limit') ?? '20', 10);
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(rawLimit, 100)) : 20;
+  const rawCursor = url.searchParams.get('cursor');
+  const cursor = parseCursor(rawCursor);
 
   if (!tableName) {
-    return NextResponse.json({ items: [] });
+    return NextResponse.json({ items: [], nextCursor: null });
+  }
+  if (rawCursor && !cursor) {
+    return NextResponse.json(
+      { error: 'Invalid cursor format. Expected a valid encoded pagination cursor.' },
+      { status: 400 },
+    );
   }
 
-  const result = await client.send(
-    new QueryCommand({
-      TableName: tableName,
-      IndexName: 'RecentFeedbackIndex',
-      KeyConditionExpression: 'EntityType = :entityType',
-      ExpressionAttributeValues: {
-        ':entityType': 'ANALYSIS',
-      },
-      ScanIndexForward: false,
-      Limit: 50,
-    }),
-  );
-
-  const items = (result.Items ?? []).map((item) => ({
-    feedbackId: String(item.feedbackId),
-    createdAt: String(item.CreatedAt),
-    source: String(item.source ?? 'unknown'),
-    category: String(item.category ?? 'other'),
-    sentimentScore: Number(item.sentimentScore ?? 0),
-    message: String(item.summary ?? ''),
-  }));
-
-  return NextResponse.json({ items });
+  const payload = await getFeedbackData({
+    tableName,
+    limit,
+    cursor,
+  });
+  return NextResponse.json(payload);
 }

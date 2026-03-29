@@ -56,13 +56,31 @@ if (Number.isNaN(intervalMs) || intervalMs < 200) {
 const sources = ['web', 'mobile', 'email', 'chat'];
 
 const scenarios = [
-  { weight: 25, category: 'positive', text: 'Great support response, my issue was fixed quickly.' },
-  { weight: 20, category: 'positive', text: 'Checkout flow is smooth and much faster than before.' },
-  { weight: 20, category: 'neutral', text: 'Package arrived on time, but tracking updates were confusing.' },
-  { weight: 15, category: 'neutral', text: 'The UI is okay, though some labels are hard to understand.' },
-  { weight: 10, category: 'negative', text: 'Payment failed twice and I still do not know why.' },
-  { weight: 7, category: 'negative', text: 'Support is too slow, I have been waiting for three days.' },
-  { weight: 3, category: 'critical', text: 'I was charged multiple times and cannot reach anyone. This is urgent.' },
+  {
+    weight: 20,
+    category: 'very_positive',
+    text: 'Excellent and awesome support. Great, fast, good response and I love the whole experience.',
+  },
+  {
+    weight: 20,
+    category: 'positive',
+    text: 'Great support and fast resolution. Good update, thanks for the help.',
+  },
+  {
+    weight: 20,
+    category: 'neutral',
+    text: 'Order arrived on time. Tracking worked, but I still have a few general questions.',
+  },
+  {
+    weight: 20,
+    category: 'negative',
+    text: 'Payment failed and the flow is slow. I have a problem and this issue is still unresolved.',
+  },
+  {
+    weight: 20,
+    category: 'very_negative',
+    text: 'I am angry. Payment failed, refund missing, account charged twice, support is slow and cannot help. Urgent problem.',
+  },
 ];
 
 function pickWeighted(items) {

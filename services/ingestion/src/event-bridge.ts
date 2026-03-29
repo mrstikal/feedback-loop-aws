@@ -1,6 +1,4 @@
-import { EventBridgeClient, PutEventsCommand } from '@aws-sdk/client-eventbridge';
-
-const eventBridgeClient = new EventBridgeClient({});
+import type { PutEventsCommandOutput } from '@aws-sdk/client-eventbridge';
 
 interface PublishFeedbackEventInput {
   id: string;
@@ -9,7 +7,12 @@ interface PublishFeedbackEventInput {
   detail: Record<string, unknown>;
 }
 
-export const publishFeedbackEvent = async (input: PublishFeedbackEventInput): Promise<void> => {
+export const publishFeedbackEvent = async (
+  input: PublishFeedbackEventInput,
+): Promise<PutEventsCommandOutput> => {
+  const { EventBridgeClient, PutEventsCommand } = await import('@aws-sdk/client-eventbridge');
+  const eventBridgeClient = new EventBridgeClient({});
+  
   const eventBusName = process.env.EVENT_BUS_NAME;
   if (!eventBusName) {
     throw new Error('Missing EVENT_BUS_NAME environment variable');
@@ -23,8 +26,6 @@ export const publishFeedbackEvent = async (input: PublishFeedbackEventInput): Pr
           Source: input.source,
           DetailType: input.detailType,
           Detail: JSON.stringify(input.detail),
-          TraceHeader: input.id,
-          Time: new Date(),
         },
       ],
     }),
@@ -33,4 +34,6 @@ export const publishFeedbackEvent = async (input: PublishFeedbackEventInput): Pr
   if ((result.FailedEntryCount ?? 0) > 0) {
     throw new Error(`EventBridge put failed: ${JSON.stringify(result.Entries)}`);
   }
+
+  return result;
 };

@@ -11,12 +11,15 @@
     "services/ingestion",
     "services/analyzer",
     "services/notifier",
-    "dashboard"
+    "dashboard",
+    "tests"
   ],
   "scripts": {
     "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces",
     "test": "npm run test --workspaces",
+    "test:cloud": "npm --workspace tests run test:cloud",
     "dev:dashboard": "npm --workspace dashboard run dev",
     "simulate:feedback": "node scripts/feedback-simulator.mjs",
     "demo": "concurrently -k -n dashboard,simulator \"npm run dev:dashboard\" \"npm run simulate:feedback\"",
@@ -24,15 +27,17 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^22.19.15",
     "@typescript-eslint/eslint-plugin": "^8.28.0",
     "@typescript-eslint/parser": "^8.28.0",
-    "@types/node": "^22.14.1",
     "concurrently": "^9.1.2",
     "esbuild": "^0.25.4",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.1",
+    "globals": "^16.4.0",
     "husky": "^9.1.7",
     "prettier": "^3.5.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.9.3"
   }
 }

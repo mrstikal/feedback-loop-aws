@@ -1,0 +1,19 @@
+{
+  "name": "@feedback-loop/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"No build for tests workspace\"",
+    "lint": "echo \"No lint for tests workspace\"",
+    "test": "tsx --test integration/api.test.ts integration/analyzer.test.ts integration/notifications.test.ts integration/notifier.test.ts e2e/workflow.test.ts",
+    "test:cloud": "tsx --test integration/cloud.smoke.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.916.0",
+    "@aws-sdk/lib-dynamodb": "^3.916.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6"
+  }
+}

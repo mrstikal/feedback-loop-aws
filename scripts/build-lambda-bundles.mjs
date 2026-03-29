@@ -33,14 +33,13 @@ for (const job of jobs) {
 
   await build({
     entryPoints: [job.entry],
-    outfile: path.join(outdir, 'index.mjs'),
+    outfile: path.join(outdir, 'index.js'),
     bundle: true,
     platform: 'node',
-    format: 'esm',
+    format: 'cjs',
     target: 'node20',
     sourcemap: false,
     minify: true,
-    external: ['@aws-sdk/*'],
   });
 
   console.log(`Bundled ${job.name} -> ${path.relative(repoRoot, outdir)}`);
